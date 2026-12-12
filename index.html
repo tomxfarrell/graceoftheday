@@ -17,21 +17,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:ital,wght@0,400;0,500;0,600;1,600&display=swap"
     />
     <title>Grace of the Day | Daily Catholic Reflection</title>
-
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-FH981YFMWL"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-
-      gtag('config', 'G-FH981YFMWL');
-    </script>
+    <!-- Google Analytics is loaded from src/analytics.js, only once consent allows it -->
   </head>
   <body>
     <!-- The loader from the first paint, before any script has arrived. It matches the app's
@@ -123,6 +109,8 @@
         loader.querySelector('p').textContent =
           path === '/past'
             ? 'Gathering past readings…'
+            : path === '/privacy'
+              ? 'Opening the privacy notes…'
             : path.indexOf('/day/') === 0
               ? 'Preparing the reading…'
               : 'Preparing today’s reading…';

@@ -1,6 +1,8 @@
 <script setup>
 import { ref } from 'vue';
 import AppLogo from './components/AppLogo.vue';
+import CookieBanner from './components/CookieBanner.vue';
+import { analyticsAvailable, openCookieSettings, track } from './analytics';
 import { todaysVerse } from './liturgicalSeason';
 
 const currentYear = new Date().getFullYear();
@@ -16,9 +18,11 @@ const shareVerse = async () => {
   try {
     if (navigator.share) {
       await navigator.share({ title: 'Grace of the Day', text: message, url });
+      track('Share Verse', { method: 'share' });
       return;
     }
     await navigator.clipboard.writeText(`${message}\n${url}`);
+    track('Share Verse', { method: 'copy' });
     copied.value = true;
     setTimeout(() => (copied.value = false), 2400);
   } catch (error) {
@@ -62,6 +66,15 @@ const shareVerse = async () => {
               {{ copied ? 'Copied' : "Share today's verse" }}
             </button>
             <router-link to="/past" class="footer-link">Past readings</router-link>
+            <router-link to="/privacy" class="footer-link">Privacy</router-link>
+            <button
+              v-if="analyticsAvailable"
+              type="button"
+              class="footer-link"
+              @click="openCookieSettings"
+            >
+              Cookie settings
+            </button>
           </nav>
           <span class="visually-hidden" role="status">{{ copied ? 'Verse copied to share' : '' }}</span>
         </div>
@@ -79,6 +92,8 @@ const shareVerse = async () => {
         </p>
       </div>
     </footer>
+
+    <CookieBanner />
   </div>
 </template>
 
