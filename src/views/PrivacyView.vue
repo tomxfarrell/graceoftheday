@@ -235,6 +235,8 @@ const gaId = (import.meta.env.VITE_GA_ID || '').replace(/^G-/, '');
 }
 
 .privacy-body {
+  // Dark ink on the light stone, so links hover to dark text rather than the page's ivory
+  --ink: #{$color-text-primary};
   --highlight: #{$color-accent-gold-dark};
   padding: clamp(3rem, 6vw, 5rem) $page-margin clamp(4.5rem, 8vw, 7rem);
   background: $color-stone;

@@ -59,37 +59,47 @@ const shareVerse = async () => {
       <div class="footer-grid">
         <p class="motto" v-reveal>Ad Maiorem Dei Gloriam</p>
         <div class="footer-main">
-          <p class="footer-promise">A new scripture, reflection and prayer every morning.</p>
+          <p class="footer-promise">
+            A new scripture, reflection and prayer every morning.
+          </p>
           <!-- The third column: what a reader can do next -->
           <nav class="footer-links" aria-label="More" v-reveal="1">
             <button type="button" class="footer-link" @click="shareVerse">
               {{ copied ? 'Copied' : "Share today's verse" }}
             </button>
-            <router-link to="/past" class="footer-link">Past readings</router-link>
-            <router-link to="/privacy" class="footer-link">Privacy</router-link>
+            <router-link to="/past" class="footer-link"
+              >Past readings</router-link
+            >
+          </nav>
+          <span class="visually-hidden" role="status">{{
+            copied ? 'Verse copied to share' : ''
+          }}</span>
+        </div>
+        <!-- The footer's base line, beneath everything: the copyright on the left, the small
+             print on the right -->
+        <div class="footer-base">
+          <p class="copyright">
+            &copy; {{ currentYear }} Grace of the Day<span class="credit">
+              Designed and built by
+              <a
+                href="https://iamtomfarrell.com/?utm_source=graceoftheday&utm_medium=referral&utm_campaign=footer_credit"
+                target="_blank"
+                rel="noopener"
+                >Tom Farrell</a
+              ></span
+            >
+          </p>
+          <nav class="legal-links" aria-label="Privacy">
+            <router-link to="/privacy">Privacy</router-link>
             <button
               v-if="analyticsAvailable"
               type="button"
-              class="footer-link"
               @click="openCookieSettings"
             >
               Cookie settings
             </button>
           </nav>
-          <span class="visually-hidden" role="status">{{ copied ? 'Verse copied to share' : '' }}</span>
         </div>
-        <!-- The footer's base line, on the page's left edge beneath everything -->
-        <p class="copyright">
-          &copy; {{ currentYear }} Grace of the Day<span class="credit">
-            Designed and built by
-            <a
-              href="https://iamtomfarrell.com/?utm_source=graceoftheday&utm_medium=referral&utm_campaign=footer_credit"
-              target="_blank"
-              rel="noopener"
-              >Tom Farrell</a
-            ></span
-          >
-        </p>
       </div>
     </footer>
 
@@ -238,7 +248,7 @@ const shareVerse = async () => {
     border: 0;
     background: none;
     color: var(--ink);
-    font: 500 #{$step-body}/1.4 $font-family-sans;
+    font: 500 #{$step-body}/ 1.4 $font-family-sans;
     cursor: pointer;
     @include quiet-underline;
   }
@@ -251,11 +261,38 @@ const shareVerse = async () => {
     color: var(--ink-soft);
   }
 
-  .copyright {
+  .footer-base {
     grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
     margin-top: clamp(3rem, 6vw, 5rem);
     font-size: $step-small;
     color: var(--ink-soft);
+  }
+
+  .copyright {
+    font-size: $step-small;
+  }
+
+  // The small print, kept to the copyright's size and ink
+  .legal-links {
+    display: flex;
+    gap: 1.5rem;
+
+    a,
+    button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      @include quiet-underline;
+    }
   }
 
   // Who made the site: kept to the copyright's size and ink. It wraps as one piece, and on
